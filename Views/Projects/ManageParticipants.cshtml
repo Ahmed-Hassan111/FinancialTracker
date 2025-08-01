@@ -1,0 +1,120 @@
+@{
+    ViewData["Title"] = "Manage Participants";
+    var project = ViewBag.Project as FinancialTracker.Models.Project;
+    var users = ViewBag.Users as IEnumerable<FinancialTracker.Models.ApplicationUser>;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Manage Participants - @project.Name</h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Current Participants</h5>
+            </div>
+            <div class="card-body">
+                @if (project.Participations.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Share %</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var participation in project.Participations)
+                                {
+                                    <tr>
+                                        <td>@participation.User.FullName</td>
+                                        <td>@participation.PercentageShare%</td>
+                                        <td>
+                                            <form asp-action="UpdateParticipantShare" method="post" class="d-inline">
+                                                <input type="hidden" name="projectId" value="@project.Id" />
+                                                <input type="hidden" name="userId" value="@participation.UserId" />
+                                                <div class="input-group input-group-sm">
+                                                    <input type="number" name="newPercentageShare" value="@participation.PercentageShare"
+                                                           step="0.01" min="0.01" max="100" class="form-control" style="width: 80px;" />
+                                                    <button type="submit" class="btn btn-outline-primary btn-sm">Update</button>
+                                                </div>
+                                            </form>
+
+                                            <form asp-action="RemoveParticipant" method="post" class="d-inline ms-2">
+                                                <input type="hidden" name="projectId" value="@project.Id" />
+                                                <input type="hidden" name="userId" value="@participation.UserId" />
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('Are you sure you want to remove this participant?')">
+                                                    Remove
+                                                </button>
+                                            </form>
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No participants in this project yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Add New Participant</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="AddParticipant" method="post">
+                    <input type="hidden" name="projectId" value="@project.Id" />
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select User</label>
+                        <select name="userId" class="form-select" required>
+                            <option value="">Choose a user...</option>
+                            @foreach (var user in users)
+                            {
+                                var isParticipant = project.Participations.Any(p => p.UserId == user.Id);
+                                if (!isParticipant)
+                                {
+                                    <option value="@user.Id">@user.FullName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Share Percentage</label>
+                        <div class="input-group">
+                            <input type="number" name="percentageShare" class="form-control" 
+                                   step="0.01" min="0.01" max="100" required />
+                            <span class="input-group-text">%</span>
+                        </div>
+                        <small class="form-text text-muted">
+                            Available: @(100 - project.TotalAllocatedPercentage)% remaining
+                        </small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Participant</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-12">
+        <a asp-action="Details" asp-route-id="@project.Id" class="btn btn-outline-secondary">Back to Project Details</a>
+    </div>
+</div> 

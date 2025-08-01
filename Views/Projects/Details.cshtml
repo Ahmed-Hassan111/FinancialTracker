@@ -1,0 +1,121 @@
+@using System.Globalization
+
+@model FinancialTracker.Models.Project
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>@Model.Name</h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Project Information</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Project Name</dt>
+                    <dd class="col-sm-8">@Model.Name</dd>
+                    
+                    <dt class="col-sm-4">Total Capital</dt>
+                    <dd class="col-sm-8">
+                        @Model.TotalCapital.ToString("C",new CultureInfo("en-EG"))
+                    </dd>
+                    
+                    <dt class="col-sm-4">Allocated Percentage</dt>
+                    <dd class="col-sm-8">
+                        @Model.TotalAllocatedPercentage%
+                        @if (Model.IsFullyAllocated)
+                        {
+                            <span class="badge bg-success">Fully Allocated</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">@(100 - Model.TotalAllocatedPercentage)% Remaining</span>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-4">Created Date</dt>
+                    <dd class="col-sm-8">@Model.CreatedAt.ToString("MMMM dd, yyyy")</dd>
+                    
+                    <dt class="col-sm-4">Participants</dt>
+                    <dd class="col-sm-8">@Model.Participations.Count</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit Project</a>
+                        <a asp-action="ManageParticipants" asp-route-id="@Model.Id" class="btn btn-outline-primary">Manage Participants</a>
+                    }
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to Projects</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Participants</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Participations.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Participant</th>
+                                    <th>Email</th>
+                                    <th>Share Percentage</th>
+                                    <th>Investment Value</th>
+                                    <th>Joined Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var participation in Model.Participations)
+                                {
+                                    <tr>
+                                        <td>@participation.User.FullName</td>
+                                        <td>@participation.User.Email</td>
+                                        <td>@participation.PercentageShare%</td>
+                                        <td>@participation.InvestmentValue.ToString("C")</td>
+                                        <td>@participation.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted">No participants in this project yet.</p>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="ManageParticipants" asp-route-id="@Model.Id" class="btn btn-primary">Add Participants</a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div> 

@@ -1,0 +1,94 @@
+@using System.Globalization
+
+@model FinancialTracker.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Welcome, @Model.User.FullName!</h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Current Balance</h5>
+                <h3 class="card-text">@Model.User.CurrentBalance.ToString("C", new CultureInfo("en-EG"))</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Investment Value</h5>
+                <h3 class="card-text">@Model.TotalInvestmentValue.ToString("C", new CultureInfo("en-EG"))</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Active Projects</h5>
+                <h3 class="card-text">@Model.TotalProjects</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Your Project Participations</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.ProjectParticipations.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Total Capital</th>
+                                    <th>Your Share</th>
+                                    <th>Investment Value</th>
+                                    <th>Joined Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var participation in Model.ProjectParticipations)
+                                {
+                                    <tr>
+                                        <td>
+                                            <a asp-controller="Projects" asp-action="Details" asp-route-id="@participation.ProjectId">
+                                                @participation.ProjectName
+                                            </a>
+                                        </td>
+                                        <td>@participation.TotalCapital.ToString("C", new CultureInfo("en-EG"))</td>
+                                        <td>@participation.PercentageShare%</td>
+                                        <td>@participation.InvestmentValue.ToString("C", new CultureInfo("en-EG"))</td>
+                                        <td>@participation.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <p class="text-muted">You are not participating in any projects yet.</p>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Projects" asp-action="Index" class="btn btn-primary">View Projects</a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div> 

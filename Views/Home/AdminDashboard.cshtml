@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2>Admin Dashboard</h2>
+        <hr />
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Users</h5>
+                <h3 class="card-text">@ViewBag.TotalUsers</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Projects</h5>
+                <h3 class="card-text">@ViewBag.TotalProjects</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5 class="card-title">Total Investment Value</h5>
+                <h3 class="card-text">@ViewBag.TotalInvestmentValue.ToString("C")</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Projects" asp-action="Create" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-circle"></i> Create New Project
+                    </a>
+
+                    <a asp-controller="Projects" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-card-list"></i> Manage Projects
+                    </a>
+                    <a asp-controller="Users" asp-action="Create" class="btn btn-success btn-sm">
+                        <i class="bi bi-person-plus"></i> Create User
+                    </a>
+                    @* <a asp-controller="Users" asp-action="Edit" class="btn btn-warning btn-sm">Edit User</a> *@
+                    @* <a asp-controller="Users" asp-action="Delete" class="btn btn-outline-primary">Delete User</a> *@
+                    <a asp-controller="Users" asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-people"></i> View All Users
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">System Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Application:</strong> Financial Tracker v1.0</p>
+                @* <p><strong>Framework:</strong> ASP.NET Core 8.0</p> *@
+                @* <p><strong>Database:</strong> SQL Server</p> *@
+                @* <p><strong>Security:</strong> ASP.NET Identity with Role-based Authorization</p> *@
+            </div>
+        </div>
+    </div>
+</div> 

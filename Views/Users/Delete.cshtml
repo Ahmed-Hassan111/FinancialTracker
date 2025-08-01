@@ -1,0 +1,13 @@
+﻿@* @model FinancialTracker.Models.ViewModels.UserEditViewModel *@
+@model FinancialTracker.Models.ApplicationUser
+
+<h2>Confirm Delete</h2>
+
+<div>
+    <p>Are you sure you want to delete user <strong>@Model.FullName</strong>?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
